@@ -91,7 +91,8 @@ Credentials: GOOGLE_APPLICATION_CREDENTIALS, then PLAY_KEY_FILE (service-account
 JSON), then gcloud application-default credentials. The principal needs the
 Firebase Crashlytics Viewer role and the project needs
 firebasecrashlytics.googleapis.com enabled.
-Aliases come from $FIREBASE_APPS_FILE (default ~/.config/dallaslabs/firebase-apps.json).`
+Aliases come from $FIREBASE_APPS_FILE (default ~/.config/dallaslabs/firebase-apps.json;
+on Windows %USERPROFILE%\.config\dallaslabs\firebase-apps.json).`
 
 // ---- root ------------------------------------------------------------------
 
@@ -300,8 +301,9 @@ Examples:
 	appsCmd := &cobra.Command{
 		Use:   "apps",
 		Short: "List the app registry (aliases -> Firebase apps)",
-		Long: `Prints the app registry read from $FIREBASE_APPS_FILE
-(default ~/.config/dallaslabs/firebase-apps.json). Format:
+		Long: `Prints the app registry read from $FIREBASE_APPS_FILE (default
+~/.config/dallaslabs/firebase-apps.json; on Windows
+%USERPROFILE%\.config\dallaslabs\firebase-apps.json). Format:
 
   {"apps": {"overheadview": {
       "firebase_project": "overhead-499219",

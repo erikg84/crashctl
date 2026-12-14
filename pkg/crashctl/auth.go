@@ -63,15 +63,14 @@ func (c *Credentials) Token(ctx context.Context) (string, error) {
 // which need an explicit quota project on Google API calls.
 func (c *Credentials) IsUser() bool { return c != nil && c.Kind == "authorized_user" }
 
-// adcPath returns gcloud's application-default credentials path.
-func adcPath(getenv func(string) string, home string) string {
-	if d := getenv("CLOUDSDK_CONFIG"); d != "" {
-		return filepath.Join(d, "application_default_credentials.json")
-	}
-	if home == "" {
+// adcPath returns gcloud's application-default credentials path
+// ($CLOUDSDK_CONFIG, %APPDATA%\gcloud on Windows, ~/.config/gcloud elsewhere).
+func adcPath(getenv func(string) string, goos string) string {
+	d := gcloudConfigDir(getenv, goos)
+	if d == "" {
 		return ""
 	}
-	return filepath.Join(home, ".config", "gcloud", "application_default_credentials.json")
+	return filepath.Join(d, "application_default_credentials.json")
 }
 
 // FindCredentials resolves credentials from CredentialEnvVars, then gcloud
@@ -97,8 +96,7 @@ func FindCredentials(getenv func(string) string, httpClient *http.Client) (*Cred
 		}
 		return c, nil
 	}
-	home := getenv("HOME")
-	if p := adcPath(getenv, home); p != "" {
+	if p := adcPath(getenv, hostGOOS); p != "" {
 		if _, err := os.Stat(p); err == nil {
 			c, err := loadCredentialsFile(p, "adc", httpClient)
 			if err == nil {

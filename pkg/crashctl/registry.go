@@ -38,15 +38,20 @@ func DefaultAppsFile(home string) string {
 	return filepath.Join(home, ".config", "dallaslabs", "firebase-apps.json")
 }
 
-// AppsFilePath resolves the registry path from FIREBASE_APPS_FILE or the default.
+// AppsFilePath resolves the registry path from FIREBASE_APPS_FILE or the
+// default under the user's home (%USERPROFILE% on Windows, $HOME elsewhere).
 func AppsFilePath(getenv func(string) string) string {
+	return appsFilePathFor(getenv, hostGOOS)
+}
+
+func appsFilePathFor(getenv func(string) string, goos string) string {
 	if getenv == nil {
 		getenv = os.Getenv
 	}
 	if p := getenv(AppsFileEnv); p != "" {
 		return p
 	}
-	return DefaultAppsFile(getenv("HOME"))
+	return DefaultAppsFile(homeDir(getenv, goos))
 }
 
 // LoadRegistry reads the registry. A missing file yields an empty registry.

@@ -27,7 +27,8 @@ make install        # builds and copies to ~/.local/bin/crashctl
   1. `GOOGLE_APPLICATION_CREDENTIALS`: service-account (or authorized_user) JSON
   2. `PLAY_KEY_FILE`: the same variable appctl uses for its service account
   3. gcloud application-default credentials
-     (`gcloud auth application-default login`; `$CLOUDSDK_CONFIG` honoured)
+     (`gcloud auth application-default login`; `$CLOUDSDK_CONFIG` honoured;
+     `~/.config/gcloud`, or `%APPDATA%\gcloud` on Windows)
 - The principal needs **Firebase Crashlytics Viewer**
   (`roles/firebasecrashlytics.viewer`) on the app's project, and the project
   needs **`firebasecrashlytics.googleapis.com` enabled**. When either is missing,
@@ -46,7 +47,9 @@ make install        # builds and copies to ~/.local/bin/crashctl
 - an Android package or iOS bundle id that appears in the registry
 
 The registry is `$FIREBASE_APPS_FILE` (default
-`~/.config/dallaslabs/firebase-apps.json`). perfctl reads the same file:
+`~/.config/dallaslabs/firebase-apps.json`; on Windows
+`%USERPROFILE%\.config\dallaslabs\firebase-apps.json`, because Windows does not
+set `HOME`). perfctl reads the same file:
 
 ```json
 {"apps": {
